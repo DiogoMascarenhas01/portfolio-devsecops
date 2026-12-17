@@ -1,0 +1,21 @@
+---
+titulo: "Exemplo: security headers neste portfólio"
+categoria: appsec
+data: "2026-12-16"
+resumo: "Post de exemplo (edite ou apague): quais headers este site envia e para que servem."
+---
+
+> Post de exemplo para mostrar o layout. Reescreva com as suas palavras ou apague o arquivo.
+
+## O que está configurado
+
+- **Content-Security-Policy** limita de onde o navegador carrega scripts, estilos e imagens.
+- **Strict-Transport-Security** força HTTPS.
+- **X-Frame-Options** bloqueia o site dentro de iframes (clickjacking).
+- **Referrer-Policy** reduz o que vaza da URL para outros sites.
+
+## Como conferir
+
+```bash
+curl -I https://seu-dominio.com
+```
