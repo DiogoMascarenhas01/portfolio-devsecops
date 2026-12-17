@@ -18,7 +18,7 @@ export function Header() {
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   const icon = "rounded-md p-2 text-muted-foreground hover:text-primary transition-colors";
   return (
-    <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-7xl rounded-[28px] border border-primary/15 bg-card/70 shadow-[0_8px_40px_-12px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-xl md:inset-x-5 md:top-4">
+    <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-7xl rounded-[28px] border border-primary/15 bg-card/95 md:bg-card/70 shadow-[0_8px_40px_-12px_color-mix(in_oklab,var(--primary)_35%,transparent)] md:backdrop-blur-xl md:inset-x-5 md:top-4">
       <div className="flex h-14 items-center justify-between pl-3 pr-2 md:pl-4">
         <Link href="/" className="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-wider">
           <span className="grid size-9 place-items-center rounded-full border border-primary/40 bg-[#07060a] shadow-[0_0_16px_rgb(255_107_26/0.3)]"><Logo compacta className="size-7" /></span>

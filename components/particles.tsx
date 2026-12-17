@@ -10,7 +10,7 @@ export function Particles() {
   useEffect(() => {
     const c = ref.current, ctx = c?.getContext("2d");
     if (!c || !ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let w = 0, h = 0, raf = 0, last = performance.now();
+    let w = 0, h = 0, raf = 0, last = performance.now(), cor = "", quadro = 0;
     let trilhas: Trilha[] = [];
     const nova = (): Trilha => {
       let x = Math.floor(Math.random() * (w / CELL)) * CELL, y = Math.floor(Math.random() * (h / CELL)) * CELL;
@@ -24,14 +24,16 @@ export function Particles() {
       return { pts, t: 0, vel: 0.18 + Math.random() * 0.22 };
     };
     const size = () => {
-      const d = Math.min(devicePixelRatio, 2);
+      const d = 1;
+      if (w && c.clientWidth === w) return;
       w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
       trilhas = Array.from({ length: Math.min(22, Math.ceil((w * h) / 55000)) }, () => ({ ...nova(), t: Math.random() }));
     };
     const draw = (now: number) => {
+      if (now - last < 32) { raf = requestAnimationFrame(draw); return; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       ctx.clearRect(0, 0, w, h);
-      const cor = getComputedStyle(c).color;
+      if (!cor || quadro++ % 30 === 0) cor = getComputedStyle(c).color;
       ctx.strokeStyle = cor; ctx.fillStyle = cor; ctx.lineWidth = 1.5;
       trilhas.forEach((tr, k) => {
         tr.t += dt * tr.vel;
