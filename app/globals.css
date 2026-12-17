@@ -100,3 +100,10 @@ body:has(#boot-screen) .hero-nome { opacity: 0; }
 .boot-nome { color: #f4f1ec; text-shadow: 0 0 40px rgb(255 107 26 / .35); }
 .boot-nome b { color: #ff6b1a; }
 @media (prefers-reduced-motion: reduce) { .boot-logo { animation: none; } }
+
+/* celular: sem filtros de blur animados */
+@media (max-width: 767px), (pointer: coarse) {
+  @keyframes hero-letter { 0% { opacity: 0; transform: translateY(40px); } }
+  .hero-nome { text-shadow: none; }
+  .core { animation: none; box-shadow: 0 0 50px rgb(255 107 26 / .4); }
+}
